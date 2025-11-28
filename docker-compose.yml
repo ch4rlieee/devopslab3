@@ -1,0 +1,17 @@
+version: '3. 8'
+
+services:
+  malware-detector:
+    image: malware-detection:latest
+    container_name: cyber-def25-detector
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      # Mount host network_logs folder to container's /input/logs (read-only)
+      - ./network_logs:/input/logs:ro
+      # Mount output folder to retrieve detection results
+      - ./output:/output
+    environment:
+      - LOG_LEVEL=INFO
+    restart: "no"
